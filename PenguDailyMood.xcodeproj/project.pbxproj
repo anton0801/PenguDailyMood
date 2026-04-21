@@ -8,11 +8,43 @@
 
 /* Begin PBXBuildFile section */
 		8F41C83E2F93AD2300319557 /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8F41C83D2F93AD2000319557 /* codemagic.yaml */; };
+		8FB2662F2F97930E009D28F5 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8FB2662E2F97930E009D28F5 /* FirebaseCore */; };
+		8FB266312F97930E009D28F5 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8FB266302F97930E009D28F5 /* FirebaseMessaging */; };
+		8FB266342F979394009D28F5 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 8FB266332F979394009D28F5 /* PostgREST */; };
+		8FB266362F979394009D28F5 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 8FB266352F979394009D28F5 /* Supabase */; };
+		8FB266392F9793B8009D28F5 /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8FB266382F9793B8009D28F5 /* AppsFlyerLib */; };
+		8FB266452F9793D4009D28F5 /* PenguDailyNotification.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8FB2663E2F9793D4009D28F5 /* PenguDailyNotification.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8FB2664D2F9793E0009D28F5 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8FB2664C2F9793E0009D28F5 /* FirebaseMessaging */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8FB266432F9793D4009D28F5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F677E642F88357600BA1736 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8FB2663D2F9793D4009D28F5;
+			remoteInfo = PenguDailyNotification;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8FB2664A2F9793D4009D28F5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8FB266452F9793D4009D28F5 /* PenguDailyNotification.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		8F41C83D2F93AD2000319557 /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
 		8F677E6C2F88357600BA1736 /* PenguDailyMood.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PenguDailyMood.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8FB2663E2F9793D4009D28F5 /* PenguDailyNotification.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PenguDailyNotification.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -22,6 +54,13 @@
 				Info.plist,
 			);
 			target = 8F677E6B2F88357600BA1736 /* PenguDailyMood */;
+		};
+		8FB266492F9793D4009D28F5 /* Exceptions for "PenguDailyNotification" folder in "PenguDailyNotification" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8FB2663D2F9793D4009D28F5 /* PenguDailyNotification */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -34,6 +73,14 @@
 			path = PenguDailyMood;
 			sourceTree = "<group>";
 		};
+		8FB2663F2F9793D4009D28F5 /* PenguDailyNotification */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8FB266492F9793D4009D28F5 /* Exceptions for "PenguDailyNotification" folder in "PenguDailyNotification" target */,
+			);
+			path = PenguDailyNotification;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +88,19 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8FB266362F979394009D28F5 /* Supabase in Frameworks */,
+				8FB266392F9793B8009D28F5 /* AppsFlyerLib in Frameworks */,
+				8FB266342F979394009D28F5 /* PostgREST in Frameworks */,
+				8FB266312F97930E009D28F5 /* FirebaseMessaging in Frameworks */,
+				8FB2662F2F97930E009D28F5 /* FirebaseCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8FB2663B2F9793D4009D28F5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FB2664D2F9793E0009D28F5 /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +112,8 @@
 			children = (
 				8F41C83D2F93AD2000319557 /* codemagic.yaml */,
 				8F677E6E2F88357600BA1736 /* PenguDailyMood */,
+				8FB2663F2F9793D4009D28F5 /* PenguDailyNotification */,
+				8FB2664B2F9793E0009D28F5 /* Frameworks */,
 				8F677E6D2F88357600BA1736 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,8 +122,16 @@
 			isa = PBXGroup;
 			children = (
 				8F677E6C2F88357600BA1736 /* PenguDailyMood.app */,
+				8FB2663E2F9793D4009D28F5 /* PenguDailyNotification.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8FB2664B2F9793E0009D28F5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -74,20 +144,50 @@
 				8F677E682F88357600BA1736 /* Sources */,
 				8F677E692F88357600BA1736 /* Frameworks */,
 				8F677E6A2F88357600BA1736 /* Resources */,
+				8FB2664A2F9793D4009D28F5 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8FB266442F9793D4009D28F5 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8F677E6E2F88357600BA1736 /* PenguDailyMood */,
 			);
 			name = PenguDailyMood;
 			packageProductDependencies = (
+				8FB2662E2F97930E009D28F5 /* FirebaseCore */,
+				8FB266302F97930E009D28F5 /* FirebaseMessaging */,
+				8FB266332F979394009D28F5 /* PostgREST */,
+				8FB266352F979394009D28F5 /* Supabase */,
+				8FB266382F9793B8009D28F5 /* AppsFlyerLib */,
 			);
 			productName = PenguDailyMood;
 			productReference = 8F677E6C2F88357600BA1736 /* PenguDailyMood.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8FB2663D2F9793D4009D28F5 /* PenguDailyNotification */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8FB266462F9793D4009D28F5 /* Build configuration list for PBXNativeTarget "PenguDailyNotification" */;
+			buildPhases = (
+				8FB2663A2F9793D4009D28F5 /* Sources */,
+				8FB2663B2F9793D4009D28F5 /* Frameworks */,
+				8FB2663C2F9793D4009D28F5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8FB2663F2F9793D4009D28F5 /* PenguDailyNotification */,
+			);
+			name = PenguDailyNotification;
+			packageProductDependencies = (
+				8FB2664C2F9793E0009D28F5 /* FirebaseMessaging */,
+			);
+			productName = PenguDailyNotification;
+			productReference = 8FB2663E2F9793D4009D28F5 /* PenguDailyNotification.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -103,6 +203,9 @@
 						CreatedOnToolsVersion = 16.4;
 						LastSwiftMigration = 1640;
 					};
+					8FB2663D2F9793D4009D28F5 = {
+						CreatedOnToolsVersion = 16.4;
+					};
 				};
 			};
 			buildConfigurationList = 8F677E672F88357600BA1736 /* Build configuration list for PBXProject "PenguDailyMood" */;
@@ -114,12 +217,18 @@
 			);
 			mainGroup = 8F677E632F88357600BA1736;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8FB2662D2F97930E009D28F5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8FB266322F979394009D28F5 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				8FB266372F9793B8009D28F5 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8F677E6D2F88357600BA1736 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8F677E6B2F88357600BA1736 /* PenguDailyMood */,
+				8FB2663D2F9793D4009D28F5 /* PenguDailyNotification */,
 			);
 		};
 /* End PBXProject section */
@@ -133,6 +242,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FB2663C2F9793D4009D28F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -143,7 +259,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FB2663A2F9793D4009D28F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8FB266442F9793D4009D28F5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8FB2663D2F9793D4009D28F5 /* PenguDailyNotification */;
+			targetProxy = 8FB266432F9793D4009D28F5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		8F677E762F88357700BA1736 /* Debug */ = {
@@ -275,6 +406,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Pengu Daily Mood";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used for adding photos to your daily log";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Used for adding photos to your daily log";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Application may use limited device-related information to support mood tracking features, maintain app stability, and enhance user experience. This data is used only for internal analysis and feature improvement. It is not used to track users across other apps or websites and is not shared with third parties for advertising purposes.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -289,7 +421,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.10.00;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dailymoodpp.PenguDailyMood;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -319,6 +451,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Pengu Daily Mood";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used for adding photos to your daily log";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Used for adding photos to your daily log";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Application may use limited device-related information to support mood tracking features, maintain app stability, and enhance user experience. This data is used only for internal analysis and feature improvement. It is not used to track users across other apps or websites and is not shared with third parties for advertising purposes.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -333,7 +466,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.10.00;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dailymoodpp.PenguDailyMood;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -344,6 +477,67 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		8FB266472F9793D4009D28F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PenguDailyNotification/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PenguDailyNotification;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dailymoodpp.PenguDailyMood.PenguDailyNotification;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8FB266482F9793D4009D28F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PenguDailyNotification/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PenguDailyNotification;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dailymoodpp.PenguDailyMood.PenguDailyNotification;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -368,7 +562,76 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8FB266462F9793D4009D28F5 /* Build configuration list for PBXNativeTarget "PenguDailyNotification" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8FB266472F9793D4009D28F5 /* Debug */,
+				8FB266482F9793D4009D28F5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8FB2662D2F97930E009D28F5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.12.1;
+			};
+		};
+		8FB266322F979394009D28F5 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+		8FB266372F9793B8009D28F5 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.17.9;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8FB2662E2F97930E009D28F5 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FB2662D2F97930E009D28F5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		8FB266302F97930E009D28F5 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FB2662D2F97930E009D28F5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8FB266332F979394009D28F5 /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FB266322F979394009D28F5 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
+		};
+		8FB266352F979394009D28F5 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FB266322F979394009D28F5 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+		8FB266382F9793B8009D28F5 /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FB266372F9793B8009D28F5 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8FB2664C2F9793E0009D28F5 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FB2662D2F97930E009D28F5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8F677E642F88357600BA1736 /* Project object */;
 }

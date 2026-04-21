@@ -9,7 +9,6 @@ class AppState: ObservableObject {
     @AppStorage("accentColorName") var accentColorName: String = "blue"
     
     @Published var colorScheme: ColorScheme? = nil
-    @Published var showSplash: Bool = true
     
     init() {
         updateColorScheme()

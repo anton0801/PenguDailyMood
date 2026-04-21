@@ -217,3 +217,110 @@ class MoodViewModel: ObservableObject {
         }
     }
 }
+
+@MainActor
+final class PenguDailyViewModel: ObservableObject {
+    
+    @Published var showPermissionPrompt = false
+    @Published var showOfflineView = false
+    @Published var navigateToMain = false
+    @Published var navigateToWeb = false {
+        didSet {
+            navigateToW = navigateToWeb
+        }
+    }
+    @Published var navigateToW = false
+    
+    private let store: PenguDailyStore
+    private var timeoutTask: Task<Void, Never>?
+    
+    init(store: PenguDailyStore) {
+        self.store = store
+    }
+    
+    func initialize() {
+        Task {
+            let viewState = await store.process(.initialize)
+            apply(viewState)
+            scheduleTimeout()
+        }
+    }
+    
+    func handleTracking(_ data: [String: Any]) {
+        Task {
+            let viewState = await store.process(.trackingReceived(data))
+            apply(viewState)
+        }
+    }
+    
+    func handleNavigation(_ data: [String: Any]) {
+        Task {
+            let viewState = await store.process(.navigationReceived(data))
+            apply(viewState)
+        }
+    }
+    
+    func requestPermission() {
+        Task {
+            let viewState = await store.process(.requestPermission)
+            apply(viewState)
+        }
+    }
+    
+    func deferPermission() {
+        Task {
+            let viewState = await store.process(.deferPermission)
+            apply(viewState)
+        }
+    }
+    
+    func networkStatusChanged(_ isConnected: Bool) {
+        Task {
+            let viewState = await store.process(.networkStatusChanged(isConnected))
+            apply(viewState)
+        }
+    }
+    
+    func timeout() {
+        Task {
+            if !store.passedV {
+                timeoutTask?.cancel()
+                let viewState = await store.process(.timeout)
+                apply(viewState)
+            }
+        }
+    }
+    
+    // MARK: - Private Render
+    
+    private func apply(_ viewState: ViewState) {
+        switch viewState {
+        case .loading:
+            break
+            
+        case .showPermissionPrompt:
+            timeoutTask?.cancel()
+            showPermissionPrompt = true
+            
+        case .showOfflineView:
+            showOfflineView = true
+            
+        case .navigateToMain:
+            timeoutTask?.cancel()
+            navigateToMain = true
+            
+        case .navigateToWeb:
+            showPermissionPrompt = false
+            timeoutTask?.cancel()
+            navigateToWeb = true
+        }
+    }
+    
+    private func scheduleTimeout() {
+        timeoutTask = Task {
+            try? await Task.sleep(nanoseconds: 30_000_000_000)
+            await timeout()
+        }
+    }
+}
+

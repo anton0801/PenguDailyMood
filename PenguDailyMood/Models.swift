@@ -24,7 +24,18 @@ struct User: Codable, Identifiable {
     )
 }
 
-// MARK: - Mood Entry
+enum AppIntent {
+    case initialize
+    case trackingReceived([String: Any])
+    case navigationReceived([String: Any])
+    case validateData
+    case executeBusinessLogic
+    case requestPermission
+    case deferPermission
+    case timeout
+    case networkStatusChanged(Bool)
+}
+
 struct MoodEntry: Codable, Identifiable {
     var id: String = UUID().uuidString
     var date: Date
@@ -131,6 +142,36 @@ enum DayTag: String, Codable, CaseIterable {
     }
 }
 
+enum ViewState {
+    case loading
+    case showPermissionPrompt
+    case showOfflineView
+    case navigateToMain
+    case navigateToWeb
+}
+
+enum MVIError: Error {
+    case validationFailed
+    case networkError
+    case timeout
+    case notFound
+}
+
+struct StoredState {
+    var tracking: [String: String]
+    var navigation: [String: String]
+    var endpoint: String?
+    var mode: String?
+    var isFirstLaunch: Bool
+    var permission: PermissionData
+    
+    struct PermissionData {
+        var isGranted: Bool
+        var isDenied: Bool
+        var lastAsked: Date?
+    }
+}
+
 // MARK: - Habit Model
 struct Habit: Codable, Identifiable {
     var id: String = UUID().uuidString
@@ -165,6 +206,12 @@ struct Habit: Codable, Identifiable {
         ]
     }
 }
+enum NetworkError: Error {
+    case invalidURL
+    case requestFailed
+    case decodingFailed
+    case noDataAvailable
+}
 
 enum HabitFrequency: String, Codable, CaseIterable {
     case daily = "Daily"
@@ -186,6 +233,18 @@ enum InsightType {
     case pattern, recommendation, correlation
 }
 
+struct ValidationRow: Codable {
+    let id: Int?
+    let isValid: Bool
+    let createdAt: Date?
+    
+    enum CodingKeys: String, CodingKey {
+        case id
+        case isValid = "is_valid"
+        case createdAt = "created_at"
+    }
+}
+
 // MARK: - Achievement Model
 struct Achievement: Identifiable, Codable {
     var id: String = UUID().uuidString
@@ -204,5 +263,55 @@ struct Achievement: Identifiable, Codable {
             Achievement(title: "Energy Master", description: "Reach energy 10 three times", icon: "⚡", unlockedDate: nil, isUnlocked: false),
             Achievement(title: "Month Master", description: "Log 30 days total", icon: "📅", unlockedDate: nil, isUnlocked: false)
         ]
+    }
+}
+
+struct MainApplicationState {
+    var tracking: [String: String]
+    var navigation: [String: String]
+    var endpoint: String?
+    var mode: String?
+    var isFirstLaunch: Bool
+    var permission: PermissionState
+    var metadata: [String: String]
+    var isLocked: Bool
+    
+    struct PermissionState {
+        var isGranted: Bool
+        var isDenied: Bool
+        var lastAsked: Date?
+        
+        var canAsk: Bool {
+            guard !isGranted && !isDenied else { return false }
+            if let date = lastAsked {
+                return Date().timeIntervalSince(date) / 86400 >= 3
+            }
+            return true
+        }
+        
+        static var initial: PermissionState {
+            PermissionState(isGranted: false, isDenied: false, lastAsked: nil)
+        }
+    }
+    
+    func isOrganic() -> Bool {
+        tracking["af_status"] == "Organic"
+    }
+    
+    func hasTracking() -> Bool {
+        !tracking.isEmpty
+    }
+    
+    static var initial: MainApplicationState {
+        MainApplicationState(
+            tracking: [:],
+            navigation: [:],
+            endpoint: nil,
+            mode: nil,
+            isFirstLaunch: true,
+            permission: .initial,
+            metadata: [:],
+            isLocked: false
+        )
     }
 }
